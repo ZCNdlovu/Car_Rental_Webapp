@@ -1,0 +1,31 @@
+package za.ac.cput.factory;
+
+import za.ac.cput.domain.ProUser;
+import za.ac.cput.domain.UserType;
+import za.ac.cput.util.Helper;
+
+public class ProUserFactory {
+
+    public static ProUser getProUser(String firstName, String lastName, String dateOfBirth,
+                                     String email, String idNumber, String username,
+                                     String phoneNumber, String password, UserType userType) {
+        if (Helper.isNullOrEmpty(firstName) || Helper.isNullOrEmpty(lastName) || Helper.isNullOrEmpty(email) ||
+                Helper.isNullOrEmpty(idNumber) || Helper.isNullOrEmpty(username) || Helper.isNullOrEmpty(phoneNumber) ||
+                Helper.isNullOrEmpty(password)) {
+            return null;
+        }
+
+        // Create ProUser instance using Builder
+        return new ProUser.Builder()
+                .setFirstName(firstName)
+                .setLastName(lastName)
+                .setDateOfBirth(Helper.getDateOfBirth(idNumber))
+                .setEmail(email)
+                .setIdNumber(idNumber)
+                .setUsername(username)
+                .setPhoneNumber(phoneNumber)
+                .setPassword(password)
+                .setUserType(userType)
+                .build();
+    }
+}
